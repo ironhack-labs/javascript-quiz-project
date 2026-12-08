@@ -1,15 +1,32 @@
 class Quiz {
-    // YOUR CODE HERE:
-    //
-    // 1. constructor (questions, timeLimit, timeRemaining)
+    constructor(questions, timeLimit, timeRemaining) {
+        this.questions = questions
+        this.timeLimit = timeLimit
+        this.timeRemaining = timeRemaining
+        this.correctAnswers = 0
+        this.currentQuestionIndex = 0
 
-    // 2. getQuestion()
-    
-    // 3. moveToNextQuestion()
+    }
+    getQuestion() {
+        return this.questions[this.currentQuestionIndex]
+    }
 
-    // 4. shuffleQuestions()
 
-    // 5. checkAnswer(answer)
+    moveToNextQuestion() {
+        return this.currentQuestionIndex += 1;
 
-    // 6. hasEnded()
+
+    }
+
 }
+
+const quiz = new Quiz(["test1", "test2", "test3"], 30, 10);
+console.log(quiz.currentQuestionIndex)
+console.log(quiz.moveToNextQuestion());
+console.log(quiz.moveToNextQuestion())
+console.log(quiz.getQuestion())
+// 4. shuffleQuestions()
+
+// 5. checkAnswer(answer)
+
+// 6. hasEnded()

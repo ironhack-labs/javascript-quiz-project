@@ -19,6 +19,6 @@ class Question {
         } 
     }
 
-const newQuestion = new Question("text", ["a", "b", "c"])
+const newQuestion = new Question(["text", "a", "b", "c"])
 
 console.log(newQuestion.shuffleChoices())
