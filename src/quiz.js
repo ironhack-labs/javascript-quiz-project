@@ -1,4 +1,3 @@
-import Question from "./question.js"
 class Quiz {
     constructor(questions, timeLimit, timeRemaining) {
         this.questions = questions
@@ -23,7 +22,6 @@ class Quiz {
         }
     }
 
-    // 5. checkAnswer(answer)
     checkAnswer(answer) {
         let currentQuestion = this.getQuestion();
 
@@ -32,7 +30,6 @@ class Quiz {
         }
     }
 
-    // 6. hasEnded()
     hasEnded() {
         if (this.currentQuestionIndex >= this.questions.length) {
             return true;
@@ -43,7 +40,7 @@ class Quiz {
     filterQuestionsByDifficulty(difficulty) {
         {
             if (typeof difficulty === "number" && difficulty >= 1 && difficulty <= 3) {
-                return this.questions.filter(function (question) {
+                this.questions = this.questions.filter(function (question) {
                     return question.difficulty === difficulty;
                 }
 
@@ -52,43 +49,27 @@ class Quiz {
             else return this.questions
         }
     }
-    filterQuestionsByDifficulty(difficulty) {
-        if (difficulty === 1 || difficulty === 2 || difficulty === 3) {
-            this.questions = this.questions.filter(
-                question => question.difficulty === difficulty
-            );
-        }
-    }
 
     averageDifficulty() {
         const totalDifficulty = this.questions.reduce(function (accumulator, currentValue) {
-          accumulator + currentValue; } , 0);
-            return totalDifficulty / this.questions.length;
- 
-    }
+            return accumulator + currentValue.difficulty;
+        }, 0);
+        return totalDifficulty / this.questions.length;
 
-}
+    }
 
     
 
-   // averageDifficulty(){
-//    const totalDifficulty = this.questions.reduce (function(sum ,question)
-//    {
-//      return sum + question.difficulty;
-//    },0);
-//       return totalDifficulty/ this.questions.length;
-//    }
-// }
+
 }
 
 
-
 // Testing code outside the class
-const question1 = new Question("what?", ["a", "b", "c"], "b", 3)
-const question2 = new Question("why?", ["a", "b", "c"], "b", 1)
-const question3 = new Question("who?", ["a", "b", "c"], "b", 2)
-const quiz = new Quiz([question1, question2, question3], 30, 10);
-console.log(quiz.filterQuestionsByDifficulty(2))
+// const question1 = new Question("what?", ["a", "b", "c"], "b", 3)
+// const question2 = new Question("why?", ["a", "b", "c"], "b", 1)
+// const question3 = new Question("who?", ["a", "b", "c"], "b", 2)
+// const quiz = new Quiz([question1, question2, question3], 30, 10);
+
 
 // console.log(quiz.currentQuestionIndex);
 // console.log(quiz.moveToNextQuestion());
@@ -104,20 +85,11 @@ console.log(quiz.filterQuestionsByDifficulty(2))
 // quiz.moveToNextQuestion();
 // console.log(quiz.hasEnded());
 
+// // Testing filterQuestionsByDifficulty
+// console.log(quiz.filterQuestionsByDifficulty(2))
 
-// filterQuestionsByDifficulty(difficulty) {
-//     if (difficulty === 1 || difficulty === 2 || difficulty === 3) {
-//         this.questions = this.questions.filter(
-//             question => question.difficulty === difficulty
-//         );
-//     }
-// }
-
-
-
-
-//const quiz = new Quiz([question1, question2, question3], 30, 10);
-console.log(averageDifficulty())
+// // Testing averageDifficulty()
+// console.log(averageDifficulty())
 
 
 
