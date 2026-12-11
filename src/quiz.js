@@ -15,6 +15,7 @@ class Quiz {
     moveToNextQuestion() {
         return this.currentQuestionIndex += 1;
     }
+    
     shuffleQuestions() {
         for (let i = 0; i < this.questions.length - 1; i++) {
             const j = i + Math.floor(Math.random() * (this.questions.length - i));
